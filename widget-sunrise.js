@@ -4320,14 +4320,14 @@ const fd = new FormData();
                         // Manda FIXO: a armacao sozinha sem clip da cor + o rosto da modelo usando o aviador, recortado acima do clip. Nunca solar.
                         if (/aviador/i.test(location.pathname) && /clip/i.test(location.pathname) || (/aviador/i.test((document.querySelector('h1') || {}).innerText || '') && /clip/i.test((document.querySelector('h1') || {}).innerText || ''))) {
                             var _avFix = [
-                            ['jr2_9683', 'https://acdn-us.mitiendanube.com/stores/894/881/products/jr2_9682-editar1-f93ae765b4308873a016766381766127-1024-1024.webp', 'https://lucasdecamargosilva.github.io/nuvemshopsunrise/rostos/aviador-preto-rosto.jpg'],
+                            ['jr2_9683', 'https://acdn-us.mitiendanube.com/stores/894/881/products/jr2_9682-editar1-f93ae765b4308873a016766381766127-1024-1024.webp'],   // 27/11 (Lucas): preto vai SO com a foto da armacao, sem a modelo (testes sem a barra da ponte)
                             ['jr2_9686', 'https://acdn-us.mitiendanube.com/stores/894/881/products/jr2_9685-editar1-dab52e33e7151a51bb16766381768011-1024-1024.webp', 'https://lucasdecamargosilva.github.io/nuvemshopsunrise/rostos/aviador-dourado-rosto.jpg'],
                             ['jr2_9680', 'https://acdn-us.mitiendanube.com/stores/894/881/products/jr2_9679-editar1-5391b0a4bcc65974ca16766381773810-1024-1024.webp', 'https://lucasdecamargosilva.github.io/nuvemshopsunrise/rostos/aviador-grafite-rosto.jpg'],
                             ['dsc_8111', 'https://acdn-us.mitiendanube.com/stores/894/881/products/dsc_8110-editar-1-04ce483a71d40e472017545902430738-1024-1024.webp', 'https://lucasdecamargosilva.github.io/nuvemshopsunrise/rostos/aviador-prata-rosto.jpg']
                             ];
                             var _vSelA = String((typeof plVariantImg === 'function' ? plVariantImg() : '') || '');
                             var _ax = _avFix.find(function (x) { return _vSelA.indexOf(x[0]) >= 0; }) || _avFix[0];
-                            allProdImgs = [_ax[1], _ax[2]];   // armacao sem clip (principal) + rosto da modelo sem o clip
+                            allProdImgs = _ax[2] ? [_ax[1], _ax[2]] : [_ax[1]];   // armacao sem clip (principal) + rosto da modelo sem o clip, quando a cor usa
                             _varImg = '';
                             console.log('[PL Sunrise] Aviador: fotos fixas sem clip', _ax[0]);
                         }
