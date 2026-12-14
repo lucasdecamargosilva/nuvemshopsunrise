@@ -2279,10 +2279,13 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
                 for (const el of els) {
 
                     if (el.querySelector('img')) {
+                        // 14/12/2026: selo vai no CARROSSEL, nao dentro da 1a foto. Preso no slide, ele saia da tela
+                        // quando a cliente trocava a cor (a galeria desliza para a foto da variante).
+                        const alvo = el.matches('.js-product-slide, .swiper-slide') ? (el.closest('.js-swiper-product, .swiper-container') || el) : el;
+                        if (alvo !== el) openBtn.style.zIndex = '10';
+                        if (window.getComputedStyle(alvo).position === 'static') alvo.style.position = 'relative';
 
-                        if (window.getComputedStyle(el).position === 'static') el.style.position = 'relative';
-
-                        el.appendChild(openBtn);
+                        alvo.appendChild(openBtn);
 
                         return true;
 
