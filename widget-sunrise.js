@@ -2703,7 +2703,8 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
         function plVariantImg() {
             try {
                 var el = document.querySelector('#shipping-variant-id, [name="variant_id"]');
-                var vid = String(new URLSearchParams(location.search).get('variant') || (el && el.value) || '');
+                // 14/12/2026: o tema nao atualiza ?variant= ao trocar a cor; o campo do tema vem primeiro e a URL so como ultimo recurso
+                var vid = String((el && el.value) || new URLSearchParams(location.search).get('variant') || '');
                 var selBtn = document.querySelector('.js-btn-variation.selected');
                 var selName = selBtn && String(selBtn.getAttribute('data-option') || '').trim().toLowerCase();
                 // Limita a busca ao produto principal. A pagina tambem possui data-variants
